@@ -7,17 +7,20 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#faf3f5;color:#4a4050;overflow:hidden}
 header{position:fixed;top:0;left:0;right:0;padding:env(safe-area-inset-top) 8px 6px;background:#faf3f5;z-index:5}
-.hd{display:flex;align-items:center;justify-content:space-between;margin:8px 6px 6px}
-h1{font-size:15px;margin:0;letter-spacing:.5px}
-.btn{border:0;border-radius:10px;background:#b3869f;color:#fff;font-size:14px;font-weight:600;padding:7px 12px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 6px;gap:6px}
+.ttl{position:relative;font-size:16px;font-weight:700;line-height:1.15;min-width:0}
+.ttl small{display:block;font-size:11px;font-weight:500;color:#8a7f90}
+.ttl input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.btn{border:0;border-radius:10px;background:#b3869f;color:#fff;font-size:14px;font-weight:600;padding:7px 10px;white-space:nowrap}
 .btn.g{background:#e8d8e3;color:#4a4050}.btn.r{background:#d9534f}
+.bs{display:flex;gap:5px}
 .tabs{display:flex;gap:4px}
-.tab{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#e8d8e3;font-size:13px;font-weight:600}
+.tab{flex:1;text-align:center;padding:5px 0;border-radius:10px;background:#e8d8e3;font-size:12px;font-weight:600;line-height:1.2}
+.tab b{display:block;font-size:15px}
 .tab.on{background:#b3869f;color:#fff}.tab.today{outline:2px solid #b3869f}
-#pager{position:fixed;top:calc(env(safe-area-inset-top) + 92px);bottom:0;left:0;right:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#pager{position:fixed;top:calc(env(safe-area-inset-top) + 100px);bottom:0;left:0;right:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #pager::-webkit-scrollbar{display:none}
-.day{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:0 10px 60px}
-.title{font-size:20px;font-weight:700;margin:6px 4px 10px}
+.day{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:6px 10px 60px}
 .tl{position:relative;margin-left:44px}
 .hr{position:absolute;left:-44px;width:40px;text-align:right;font-size:11px;color:#9a8fa0;transform:translateY(-7px)}
 .ln{position:absolute;left:0;right:0;border-top:1px solid #efe3e8}
@@ -32,89 +35,112 @@ label{display:block;font-size:12px;color:#8a7f90;margin:10px 0 4px}
 input[type=text],input[type=time]{width:100%;font-size:16px;padding:10px;border:1px solid #e3d5dc;border-radius:10px;background:#fff;color:#4a4050}
 .row{display:flex;gap:10px}.row>div{flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 10px;border-radius:14px;background:#f1e8ec;font-size:13px}
+.chip{padding:8px 12px;border-radius:14px;background:#f1e8ec;font-size:13px}
 .chip.on{background:#b3869f;color:#fff}
 .sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:#4a4050}
 .acts{display:flex;gap:8px;margin-top:16px}.acts .btn{flex:1;padding:12px}
 .small{font-size:12px;color:#8a7f90;margin-top:14px;text-align:center}
 </style></head><body>
-<header><div class="hd"><h1>МОЯ НЕДЕЛЯ</h1><div><button class="btn g" id="more">Еще</button> <button class="btn" id="add">+ Добавить</button></div></div><div class="tabs" id="tabs"></div></header>
+<header><div class="hd"><div class="ttl" id="ttl"></div><div class="bs"><button class="btn g" id="today">Сегодня</button><button class="btn g" id="more">Еще</button><button class="btn" id="add">+</button></div></div><div class="tabs" id="tabs"></div></header>
 <div id="pager"></div>
 <div id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
-const DEF=[["Понедельник", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "15:45", "Работа"], ["15:45", "16:45", "Дорога в ДЕПО"], ["16:45", "17:00", "Переодевание и разминка"], ["17:00", "17:45", "Кардио"], ["17:45", "18:00", "Пауза перед групповой"], ["18:00", "18:45", "Здоровая спина ДЕПО"], ["18:45", "18:55", "Переодевание"], ["18:55", "20:05", "Дорога домой"], ["20:05", "20:45", "Вечерняя забота о себе (душ)"], ["20:45", "20:50", "Переход"], ["20:50", "21:20", "Дневник"], ["21:20", "21:25", "Переход"], ["21:25", "04:40", "Сон"]]], ["Вторник", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:45", "Дорога на работу"], ["08:45", "09:45", "Работа"], ["09:45", "10:45", "Дорога в ДЕПО"], ["10:45", "11:00", "Переодевание и разминка"], ["11:00", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Школа шпагата ДЕПО"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:45", "Дорога на работу"], ["13:45", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]], ["Среда", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Здоровая спина ЦУМ"], ["10:45", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Стрейчинг ЦУМ"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:35", "Дорога на работу"], ["13:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]], ["Четверг", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Кардио"], ["10:45", "11:00", "Пауза перед групповой"], ["11:00", "11:45", "МФР ЦУМ"], ["11:45", "12:15", "Душ и сборы"], ["12:15", "12:35", "Дорога на работу"], ["12:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]], ["Пятница", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "12:05", "Работа"], ["12:05", "12:45", "Дорога в ЦУМ"], ["12:45", "13:00", "Переодевание и разминка"], ["13:00", "13:45", "Кардио"], ["13:45", "14:00", "Пауза перед групповой"], ["14:00", "14:45", "МФР ЦУМ"], ["14:45", "15:10", "Душ и сборы"], ["15:10", "16:00", "Дорога домой"], ["16:05", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]], ["Суббота", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:30", "Кардио"], ["08:30", "09:00", "Душ и сборы"], ["09:00", "09:40", "Дорога домой"], ["09:40", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]], ["Воскресенье", [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:00", "Кардио"], ["07:00", "07:30", "Душ и сборы"], ["07:30", "08:10", "Дорога домой"], ["08:10", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на понедельник и вторник"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]]];
-const KEY='planner-v1';
-let DATA=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(DEF));
-const save=()=>localStorage.setItem(KEY,JSON.stringify(DATA));
+const DEF=[[["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "15:45", "Работа"], ["15:45", "16:45", "Дорога в ДЕПО"], ["16:45", "17:00", "Переодевание и разминка"], ["17:00", "17:45", "Кардио"], ["17:45", "18:00", "Пауза перед групповой"], ["18:00", "18:45", "Здоровая спина ДЕПО"], ["18:45", "18:55", "Переодевание"], ["18:55", "20:05", "Дорога домой"], ["20:05", "20:45", "Вечерняя забота о себе (душ)"], ["20:45", "20:50", "Переход"], ["20:50", "21:20", "Дневник"], ["21:20", "21:25", "Переход"], ["21:25", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:45", "Дорога на работу"], ["08:45", "09:45", "Работа"], ["09:45", "10:45", "Дорога в ДЕПО"], ["10:45", "11:00", "Переодевание и разминка"], ["11:00", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Школа шпагата ДЕПО"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:45", "Дорога на работу"], ["13:45", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Здоровая спина ЦУМ"], ["10:45", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Стрейчинг ЦУМ"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:35", "Дорога на работу"], ["13:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Кардио"], ["10:45", "11:00", "Пауза перед групповой"], ["11:00", "11:45", "МФР ЦУМ"], ["11:45", "12:15", "Душ и сборы"], ["12:15", "12:35", "Дорога на работу"], ["12:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "12:05", "Работа"], ["12:05", "12:45", "Дорога в ЦУМ"], ["12:45", "13:00", "Переодевание и разминка"], ["13:00", "13:45", "Кардио"], ["13:45", "14:00", "Пауза перед групповой"], ["14:00", "14:45", "МФР ЦУМ"], ["14:45", "15:10", "Душ и сборы"], ["15:10", "16:00", "Дорога домой"], ["16:05", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:30", "Кардио"], ["08:30", "09:00", "Душ и сборы"], ["09:00", "09:40", "Дорога домой"], ["09:40", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:00", "Кардио"], ["07:00", "07:30", "Душ и сборы"], ["07:30", "08:10", "Дорога домой"], ["08:10", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на понедельник и вторник"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]];
+const KEY='planner-v2',OLD='planner-v1';
+const clone=x=>JSON.parse(JSON.stringify(x));
+function load(){let s=localStorage.getItem(KEY);if(s)return JSON.parse(s);
+ let o=localStorage.getItem(OLD);if(o){try{return{tpl:JSON.parse(o).map(d=>d[1]),ov:{}}}catch(e){}}
+ return{tpl:clone(DEF),ov:{}}}
+let S=load();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const WDF=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const wd=d=>(d.getDay()+6)%7;
+const strip=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const PAL=['','#e0bccb','#dfe5ec','#f2dfe5','#c4aac6','#adb9d1','#bad3dd','#c6d8cc','#ddd0e6','#f2cfc3','#f6e7b4','#d0d3e4'];
 const C=[[/Пробуждение/,'#e0bccb'],[/Дорога/,'#dfe5ec'],[/Переодев|Душ|Переход/,'#f2dfe5'],[/Силовая/,'#c4aac6'],[/Работа/,'#adb9d1'],[/Кардио/,'#bad3dd'],[/Здоровая|МФР|Стрейчинг|шпагата/,'#c6d8cc'],[/растяжка/,'#ddd0e6'],[/Готовка/,'#f2cfc3'],[/Вечерняя|Дневник/,'#e8c4cc'],[/Сон/,'#d0d3e4'],[/Пауза/,'#f6f1f1']];
 const col=(n,c)=>{if(c)return c;for(const[r,x]of C)if(r.test(n))return x;return '#f3e3e9'};
 const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
-const hm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PPM=52/60;
 const pager=document.getElementById('pager'),tabs=document.getElementById('tabs');
-const todayIdx=(new Date().getDay()+6)%7;
-let cur=todayIdx;
-function range(){let s=270,e=1290;DATA.forEach(([,L])=>L.forEach(([a,b])=>{const x=m(a),y=m(b);if(x<s)s=Math.floor(x/60)*60;if(y>x&&y>e)e=Math.ceil(y/60)*60}));return[s,e]}
+const todayD=()=>strip(new Date());
+let cur=todayD(),vs=null,RNG=[270,1290];
+const list=d=>S.ov[key(d)]||S.tpl[wd(d)];
+function range(){let s=270,e=1290;const f=L=>L.forEach(([a,b])=>{const x=m(a),y=m(b);if(x<s)s=Math.floor(x/60)*60;if(y>x&&y>e)e=Math.ceil(y/60)*60});S.tpl.forEach(f);Object.values(S.ov).forEach(f);return[s,e]}
+function panel(d){
+ const[START,END]=RNG,evs=list(d);
+ const p=document.createElement('div');p.className='day';
+ const tl=document.createElement('div');tl.className='tl';tl.style.height=((END-START)*PPM)+'px';
+ for(let h=Math.ceil(START/60);h<=END/60;h++){const y=(h*60-START)*PPM;tl.insertAdjacentHTML('beforeend','<div class="ln" style="top:'+y+'px"></div><div class="hr" style="top:'+y+'px">'+String(h).padStart(2,'0')+':00</div>')}
+ const items=evs.map((e,k)=>{let s=m(e[0]),f=m(e[1]);if(f<=s)f=END;return{e,k,s:Math.max(s,START),f:Math.min(f,END)}}).sort((a,b)=>a.s-b.s||a.f-b.f);
+ let cols=[],grp=[];const flush=()=>{const n=Math.max(1,...grp.map(x=>x.c+1));grp.forEach(x=>x.n=n);grp=[];cols=[]};
+ items.forEach(it=>{if(grp.length&&it.s>=Math.max(...grp.map(x=>x.f)))flush();let c=0;while(cols[c]!==undefined&&cols[c]>it.s)c++;cols[c]=it.f;it.c=c;grp.push(it)});flush();
+ items.forEach(it=>{const[a,b,n,c]=it.e;const h=(it.f-it.s)*PPM,short=h<22;
+  const el=document.createElement('div');el.className='ev';
+  el.style.cssText='top:'+((it.s-START)*PPM)+'px;height:'+Math.max(h-1,8)+'px;left:'+(it.c/it.n*100)+'%;width:'+(100/it.n)+'%;background:'+col(n,c)+(short?';font-size:10px;padding:0 8px;flex-direction:row;align-items:center':'');
+  el.innerHTML=short?(a+' '+esc(n)):('<b>'+a+'–'+b+'</b>'+esc(n));
+  el.onclick=()=>edit(d,it.k);tl.appendChild(el)});
+ if(key(d)==key(todayD())){const n=document.createElement('div');n.className='now';tl.appendChild(n)}
+ p.appendChild(tl);p.addEventListener('scroll',()=>{vs=p.scrollTop});return p}
+function header(){
+ const t=todayD();
+ document.getElementById('ttl').innerHTML=cur.getDate()+' '+MON[cur.getMonth()]+(cur.getFullYear()!=t.getFullYear()?' '+cur.getFullYear():'')+'<small>'+WDF[wd(cur)]+(key(cur)==key(t)?' · сегодня':'')+(S.ov[key(cur)]?' · изменен':'')+'</small><input type="date" id="dp" value="'+key(cur)+'">';
+ document.getElementById('dp').onchange=e=>{const v=e.target.value;if(v){const[y,mo,d]=v.split('-').map(Number);cur=new Date(y,mo-1,d);render()}};
+ tabs.innerHTML='';const mon=addD(cur,-wd(cur));
+ for(let i=0;i<7;i++){const d=addD(mon,i);const el=document.createElement('div');el.className='tab'+(key(d)==key(t)?' today':'')+(key(d)==key(cur)?' on':'');el.innerHTML=WD[i]+'<b>'+d.getDate()+'</b>';el.onclick=()=>{cur=d;render()};tabs.appendChild(el)}}
 function render(){
- const[START,END]=range();const keep=document.querySelector('.day')?[...document.querySelectorAll('.day')].map(d=>d.scrollTop):[];
- pager.innerHTML='';tabs.innerHTML='';
- DATA.forEach(([name,evs],i)=>{
-  const t=document.createElement('div');t.className='tab'+(i==todayIdx?' today':'');t.textContent=name.slice(0,2);t.onclick=()=>go(i,true);tabs.appendChild(t);
-  const d=document.createElement('div');d.className='day';
-  d.innerHTML='<div class="title">'+name+(i==todayIdx?' · сегодня':'')+'</div>';
-  const tl=document.createElement('div');tl.className='tl';tl.style.height=((END-START)*PPM)+'px';
-  for(let h=Math.ceil(START/60);h<=END/60;h++){const y=(h*60-START)*PPM;tl.insertAdjacentHTML('beforeend','<div class="ln" style="top:'+y+'px"></div><div class="hr" style="top:'+y+'px">'+String(h).padStart(2,'0')+':00</div>')}
-  const items=evs.map((e,k)=>{let s=m(e[0]),f=m(e[1]);if(f<=s)f=END;return{e,k,s:Math.max(s,START),f:Math.min(f,END)}}).sort((a,b)=>a.s-b.s||a.f-b.f);
-  let cols=[],grp=[];const flush=()=>{const n=Math.max(1,...grp.map(x=>x.c+1));grp.forEach(x=>x.n=n);grp=[];cols=[]};
-  items.forEach(it=>{if(grp.length&&it.s>=Math.max(...grp.map(x=>x.f)))flush();let c=0;while(cols[c]!==undefined&&cols[c]>it.s)c++;cols[c]=it.f;it.c=c;grp.push(it)});flush();
-  items.forEach(it=>{const[a,b,n,c]=it.e;const h=(it.f-it.s)*PPM,short=h<22;
-   const el=document.createElement('div');el.className='ev';
-   el.style.cssText='top:'+((it.s-START)*PPM)+'px;height:'+Math.max(h-1,8)+'px;left:'+(it.c/it.n*100)+'%;width:'+(100/it.n)+'%;background:'+col(n,c)+(short?';font-size:10px;padding:0 8px;flex-direction:row;align-items:center':'');
-   el.innerHTML=short?(a+' '+esc(n)):('<b>'+a+'–'+b+'</b>'+esc(n));
-   el.onclick=()=>edit(i,it.k);tl.appendChild(el)});
-  if(i==todayIdx){const n=document.createElement('div');n.className='now';n.id='now';tl.appendChild(n)}
-  d.appendChild(tl);pager.appendChild(d);if(keep[i])d.scrollTop=keep[i]});
- window._r=[START,END];tick();mark(cur);pager.scrollTo({left:cur*pager.clientWidth});
+ RNG=range();header();
+ pager.style.scrollSnapType='none';pager.innerHTML='';
+ [-1,0,1].forEach(n=>pager.appendChild(panel(addD(cur,n))));
+ if(vs===null){const x=new Date().getHours()*60+new Date().getMinutes();vs=Math.max(0,(x-RNG[0]-60)*PPM)}
+ [...pager.children].forEach(p=>p.scrollTop=vs);
+ pager.scrollLeft=pager.clientWidth;
+ requestAnimationFrame(()=>{pager.scrollLeft=pager.clientWidth;pager.style.scrollSnapType='x mandatory'});
 }
-function mark(i){[...tabs.children].forEach((t,j)=>t.classList.toggle('on',i==j))}
-function go(i,s){cur=i;pager.scrollTo({left:i*pager.clientWidth,behavior:s?'smooth':'auto'});mark(i)}
-pager.addEventListener('scroll',()=>{cur=Math.round(pager.scrollLeft/pager.clientWidth);mark(cur)});
-function tick(){const n=document.getElementById('now');if(!n)return;const d=new Date(),x=d.getHours()*60+d.getMinutes(),[S,E]=window._r;n.style.display=(x>=S&&x<=E)?'block':'none';n.style.top=((x-S)*PPM)+'px'}
+let tm;
+pager.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);if(i!==1){cur=addD(cur,i-1);render()}},130)});
+function tick(){document.querySelectorAll('.now').forEach(n=>{const d=new Date(),x=d.getHours()*60+d.getMinutes();n.style.display=(x>=RNG[0]&&x<=RNG[1])?'block':'none';n.style.top=((x-RNG[0])*PPM)+'px'})}
 setInterval(tick,60000);
 const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
 const close=()=>modal.classList.remove('on');
 modal.onclick=e=>{if(e.target===modal)close()};
-function edit(di,k){
- const isNew=k<0;const e=isNew?['09:00','10:00','','']:DATA[di][1][k];let color=e[3]||'',days=new Set([di]);
+const sortL=L=>L.sort((x,y)=>m(x[0])-m(y[0]));
+function edit(d,k){
+ const isNew=k<0,hasOv=!!S.ov[key(d)];
+ const e=isNew?['09:00','10:00','','']:list(d)[k];let color=e[3]||'',scope=hasOv?'day':'week';
  sheet.innerHTML='<h2>'+(isNew?'Новое событие':'Изменить событие')+'</h2><label>Название</label><input type="text" id="fn" value="'+esc(e[2])+'" placeholder="Например: Прогулка">'+
  '<div class="row"><div><label>Начало</label><input type="time" id="fa" value="'+e[0]+'"></div><div><label>Конец</label><input type="time" id="fb" value="'+e[1]+'"></div></div>'+
- '<label>Цвет</label><div class="chips" id="fc"></div><label>Дни</label><div class="chips" id="fd"></div>'+
- '<div class="acts">'+(isNew?'':'<button class="btn r" id="del">Удалить</button>')+'<button class="btn g" id="cn">Отмена</button><button class="btn" id="ok">Сохранить</button></div>';
- const fc=sheet.querySelector('#fc'),fd=sheet.querySelector('#fd');
+ '<label>Цвет</label><div class="chips" id="fc"></div><label>Когда</label><div class="chips" id="fs"></div>'+
+ '<div class="acts">'+(isNew?'':'<button class="btn r" id="del">Удалить</button>')+'<button class="btn g" id="cn">Отмена</button><button class="btn" id="ok">Сохранить</button></div>'+
+ (hasOv?'<div class="small">Этот день изменен отдельно, поэтому правки касаются только его.</div>':'');
+ const fc=sheet.querySelector('#fc'),fs=sheet.querySelector('#fs');
  const drawC=()=>{fc.innerHTML='';PAL.forEach(p=>{const s=document.createElement('div');s.className='sw'+(p==color?' on':'');s.style.background=p||'repeating-linear-gradient(45deg,#fff,#fff 4px,#eee 4px,#eee 8px)';s.onclick=()=>{color=p;drawC()};fc.appendChild(s)})};
- const drawD=()=>{fd.innerHTML='';DATA.forEach(([n],j)=>{const s=document.createElement('div');s.className='chip'+(days.has(j)?' on':'');s.textContent=n.slice(0,2);s.onclick=()=>{if(days.has(j)){if(days.size>1)days.delete(j)}else days.add(j);drawD()};fd.appendChild(s)})};
- drawC();drawD();
+ const drawS=()=>{fs.innerHTML='';const o=[['day','Только '+cur2(d)]];if(!hasOv)o.push(['week','Каждый '+WDF[wd(d)].toLowerCase()]);o.forEach(([v,t])=>{const s=document.createElement('div');s.className='chip'+(scope==v?' on':'');s.textContent=t;s.onclick=()=>{scope=v;drawS()};fs.appendChild(s)})};
+ drawC();drawS();
+ const target=()=>{if(scope=='day'){if(!S.ov[key(d)])S.ov[key(d)]=clone(S.tpl[wd(d)]);return S.ov[key(d)]}return S.tpl[wd(d)]};
+ const idxIn=(L)=>L.findIndex(x=>x[0]==e[0]&&x[1]==e[1]&&x[2]==e[2]);
  sheet.querySelector('#cn').onclick=close;
  sheet.querySelector('#ok').onclick=()=>{
   const n=sheet.querySelector('#fn').value.trim(),a=sheet.querySelector('#fa').value,b=sheet.querySelector('#fb').value;
   if(!n||!a||!b){alert('Заполните название, начало и конец');return}
-  const ne=[a,b,n,color];
-  if(!isNew)DATA[di][1].splice(k,1);
-  days.forEach(j=>DATA[j][1].push(ne.slice()));
-  DATA.forEach(([,L])=>L.sort((x,y)=>m(x[0])-m(y[0])));
-  save();close();render()};
+  const L=target();if(!isNew){const i=idxIn(L);if(i>=0)L.splice(i,1)}
+  L.push([a,b,n,color]);sortL(L);save();close();render()};
  const dl=sheet.querySelector('#del');
- if(dl)dl.onclick=()=>{if(confirm('Удалить «'+e[2]+'»?')){DATA[di][1].splice(k,1);save();close();render()}};
+ if(dl)dl.onclick=()=>{if(confirm('Удалить «'+e[2]+'»?')){const L=target(),i=idxIn(L);if(i>=0)L.splice(i,1);save();close();render()}};
  modal.classList.add('on');
 }
+const cur2=d=>d.getDate()+' '+MON[d.getMonth()];
 document.getElementById('add').onclick=()=>edit(cur,-1);
+document.getElementById('today').onclick=()=>{cur=todayD();vs=null;render()};
 document.getElementById('more').onclick=()=>{
- sheet.innerHTML='<h2>Еще</h2><div class="acts"><button class="btn g" id="rs">Вернуть исходное расписание</button></div><div class="acts"><button class="btn g" id="cl">Закрыть</button></div><div class="small">Расписание хранится в памяти этого телефона.</div>';
+ sheet.innerHTML='<h2>Еще</h2>'+(S.ov[key(cur)]?'<div class="acts"><button class="btn g" id="rd">Сбросить этот день к недельному шаблону</button></div>':'')+'<div class="acts"><button class="btn g" id="rs">Вернуть исходное расписание</button></div><div class="acts"><button class="btn g" id="cl">Закрыть</button></div><div class="small">Расписание хранится в памяти этого телефона.</div>';
  sheet.querySelector('#cl').onclick=close;
- sheet.querySelector('#rs').onclick=()=>{if(confirm('Все ваши изменения будут стерты. Продолжить?')){DATA=JSON.parse(JSON.stringify(DEF));save();close();render()}};
+ const rd=sheet.querySelector('#rd');if(rd)rd.onclick=()=>{delete S.ov[key(cur)];save();close();render()};
+ sheet.querySelector('#rs').onclick=()=>{if(confirm('Все ваши изменения будут стерты. Продолжить?')){S={tpl:clone(DEF),ov:{}};save();close();render()}};
  modal.classList.add('on')};
-render();
-{const d=pager.children[todayIdx],x=new Date().getHours()*60+new Date().getMinutes();d.scrollTop=Math.max(0,(x-window._r[0]-60)*PPM)}
+render();tick();
 </script></body></html>
