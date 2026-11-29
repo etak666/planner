@@ -8,13 +8,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Parisienne&family=Pinyon+Script&family=Alex+Brush&family=Sacramento&family=Mrs+Saint+Delafield&family=Herr+Von+Muellerhoff&family=Italianno&family=Monsieur+La+Doulaise&family=Tangerine&family=Dancing+Script&family=Jost:wght@200;300;400;600&family=Montserrat:wght@200;300;400;600&family=Raleway:wght@200;300;400;600&family=Nunito:wght@200;300;400;600&family=Manrope:wght@200;300;400;600&family=Cormorant+Garamond:wght@300;400;600&family=Comfortaa:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Parisienne&family=Pinyon+Script&family=Alex+Brush&family=Sacramento&family=Mrs+Saint+Delafield&family=Herr+Von+Muellerhoff&family=Italianno&family=Monsieur+La+Doulaise&family=Tangerine&family=Dancing+Script&family=Jost:wght@200;300;400;500;600&family=Montserrat:wght@200;300;400;500;600&family=Raleway:wght@200;300;400;500;600&family=Nunito:wght@200;300;400;600&family=Manrope:wght@200;300;400;600&family=Cormorant+Garamond:wght@300;400;500;600&family=Comfortaa:wght@300;400;600&display=swap" rel="stylesheet">
 <title>Планнер</title>
 <style>
-:root{--script:"Great Vibes";--text:-apple-system,system-ui,"Helvetica Neue"}
+@font-face{font-family:"TT Disruptors";src:url("TTDisruptors.woff2") format("woff2"),url("TTDisruptors.otf") format("opentype"),url("TTDisruptors.ttf") format("truetype");font-display:swap}
+:root{--script:"TT Disruptors";--cal:"Cormorant Garamond";--text:-apple-system,system-ui,"Helvetica Neue"}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#f2f2f2;font-family:var(--text),-apple-system,system-ui,sans-serif;overflow:hidden}
-.view{position:fixed;inset:0;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 55%,#2a2a2a 0%,#111 45%,#000 80%);padding-top:env(safe-area-inset-top)}
+.view{position:fixed;inset:0;display:none;flex-direction:column;background:#000;padding-top:env(safe-area-inset-top)}
 .view.on{display:flex}
 button{font-family:inherit;color:inherit}
 .pager{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -22,43 +23,42 @@ button{font-family:inherit;color:inherit}
 .mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0}
 .ham{width:34px;height:26px;background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:space-between}
 .ham i{display:block;height:1px;background:#ddd}
-.tdy{background:none;border:0;font-size:16px;letter-spacing:.5px;font-weight:300;color:#ddd;padding:6px 0}
+.tdy{background:none;border:0;font-family:var(--cal),serif;font-size:17px;letter-spacing:.14em;font-weight:500;color:#ddd;padding:6px 0}
 .mp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:22px 14px 0;overflow-y:auto}
 .mhead{position:relative;height:120px;text-align:center}
-.mname{font-family:var(--script),cursive;font-size:64px;line-height:110px;color:#fff;font-weight:400}
-.myr{position:absolute;right:8px;bottom:6px;font-size:21px;font-weight:300;color:#ddd}
+.mname{font-family:var(--script),"Great Vibes",cursive;font-size:64px;line-height:110px;color:#fff;font-weight:400}
+.myr{position:absolute;right:8px;bottom:6px;font-family:var(--cal),serif;font-size:19px;font-weight:400;letter-spacing:.08em;color:#ddd;font-variant-numeric:lining-nums}
 .wk,.wr{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
-.wk div{font-size:13px;font-weight:300;letter-spacing:.5px;color:#e8e8e8;padding:10px 0 14px}
+.wk div{font-family:var(--cal),serif;font-size:13px;font-weight:500;letter-spacing:.16em;color:#e8e8e8;padding:10px 0 14px}
 .wr{height:52px;margin-bottom:6px}
-.c{background:none;border:0;padding:0;font-size:20px;font-weight:200;color:#eee;position:relative;display:flex;align-items:center;justify-content:center}
-.c span{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.c{background:none;border:0;padding:0;font-family:var(--cal),serif;font-variant-numeric:lining-nums;font-size:17px;font-weight:500;color:#eee;position:relative;display:flex;align-items:center;justify-content:center}
+.c span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .c.t span{background:#4a4543}
 .c.s span{box-shadow:inset 0 0 0 1px #888}
-.c.d:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#9ab}
+.c.d:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c4aac6}
 .fab{position:fixed;right:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:1px solid #eee;background:rgba(0,0,0,.5);z-index:6;font-size:0;padding:0}
 .fab:before,.fab:after{content:"";position:absolute;left:50%;top:50%;background:#eee}
 .fab:before{width:24px;height:1.5px;margin:-.75px 0 0 -12px}.fab:after{width:1.5px;height:24px;margin:-12px 0 0 -.75px}
 .dtop{padding:10px 14px 8px;background:#000;border-bottom:1px solid #1c1c1c}
 .drow{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.dt{font-size:28px;font-weight:700;white-space:nowrap}
-.dsub{position:relative;font-size:15px;color:#9a9a9f;margin-top:1px;display:inline-block}
+.dt{font-family:var(--cal),serif;font-size:32px;font-weight:600;white-space:nowrap;letter-spacing:.02em}
+.dsub{position:relative;font-family:var(--cal),serif;font-variant-numeric:lining-nums;font-size:17px;font-weight:500;letter-spacing:.06em;color:#9a9a9f;margin-top:1px;display:inline-block}
 .dsub input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.pill{border:0;border-radius:20px;background:#1c1c1e;color:#0a84ff;font-size:15px;font-weight:600;height:38px;min-width:38px;padding:0 12px}
+.pill{border:0;border-radius:20px;background:#1c1c1e;color:#c4aac6;font-family:var(--cal),serif;font-size:17px;font-weight:600;height:38px;min-width:38px;padding:0 12px}
 .bs{display:flex;gap:6px}
 .day{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:#000;padding:10px 12px 120px 0}
 .tl{position:relative;margin-left:58px}
-.hr{position:absolute;left:-58px;width:48px;text-align:right;font-size:13px;color:#8e8e93;transform:translateY(-8px);font-variant-numeric:tabular-nums}
+.hr{position:absolute;left:-58px;width:48px;text-align:right;font-family:var(--cal),serif;font-weight:500;font-size:14px;color:#8e8e93;transform:translateY(-8px);font-variant-numeric:lining-nums tabular-nums}
 .ln{position:absolute;left:0;right:0;border-top:1px solid #1f1f22}
-.ev{position:absolute;border-radius:9px;padding:5px 9px;overflow:hidden;line-height:1.2;color:#4a4050}
+.ev{position:absolute;border-radius:9px;padding:5px 9px;overflow:hidden;line-height:1.2}
 .ev .n{font-size:14px;font-weight:600}
 .ev .tm{font-size:12px;opacity:.8;margin-top:1px}
 .ev.one{display:flex;align-items:center;gap:8px;padding:0 9px}
 .ev.one .n{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev.one .tm{font-size:11px;margin:0;white-space:nowrap}
 .ev.tiny{padding:0}
-.ev.free{background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#9a9a9f}
-.now{position:absolute;left:-8px;right:0;border-top:2px solid #ff453a;z-index:3;pointer-events:none}
-.now:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:#ff453a}
+.now{position:absolute;left:-8px;right:0;border-top:2px solid #e0847f;z-index:3;pointer-events:none}
+.now:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:#e0847f}
 .fabd{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6}
 .fabd .pill{width:64px;height:64px;border-radius:50%;background:rgba(40,40,44,.92);font-size:36px;font-weight:300;padding:0;line-height:1}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end}
@@ -69,13 +69,13 @@ label{display:block;font-size:12px;color:#8e8e93;margin:12px 0 5px}
 input[type=text],input[type=time]{width:100%;font-size:17px;padding:11px;border:0;border-radius:10px;background:#2c2c2e;color:#fff;color-scheme:dark}
 .row{display:flex;gap:10px}.row>div{flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 13px;border-radius:16px;background:#2c2c2e;font-size:14px}
-.chip.on{background:#0a84ff;color:#fff}
-.chip.fs{font-size:24px;padding:6px 14px}
+.chip{padding:9px 13px;border-radius:16px;background:#2c2c2e;font-size:15px}
+.chip.on{background:#c4aac6;color:#241c2a}
+.chip.fs{font-size:26px;padding:6px 14px}
 .sw{width:32px;height:32px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:#fff}
 .acts{display:flex;gap:8px;margin-top:16px}
-.btn{flex:1;border:0;border-radius:12px;background:#0a84ff;color:#fff;font-size:16px;font-weight:600;padding:13px}
-.btn.g{background:#2c2c2e}.btn.r{background:#ff453a}
+.btn{flex:1;border:0;border-radius:12px;background:#c4aac6;color:#241c2a;font-size:16px;font-weight:600;padding:13px}
+.btn.g{background:#2c2c2e;color:#f2f2f2}.btn.r{background:#e0847f;color:#2a1210}
 .small{font-size:12px;color:#8e8e93;margin-top:14px;text-align:center}
 </style></head><body>
 <div class="view on" id="mv">
@@ -91,17 +91,20 @@ input[type=text],input[type=time]{width:100%;font-size:17px;padding:11px;border:
 <div id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 const DEF=[[["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "15:45", "Работа"], ["15:45", "16:45", "Дорога в ДЕПО"], ["16:45", "17:00", "Переодевание и разминка"], ["17:00", "17:45", "Кардио"], ["17:45", "18:00", "Пауза перед групповой"], ["18:00", "18:45", "Здоровая спина ДЕПО"], ["18:45", "18:55", "Переодевание"], ["18:55", "20:05", "Дорога домой"], ["20:05", "20:45", "Вечерняя забота о себе (душ)"], ["20:45", "20:50", "Переход"], ["20:50", "21:20", "Дневник"], ["21:20", "21:25", "Переход"], ["21:25", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:45", "Дорога на работу"], ["08:45", "09:45", "Работа"], ["09:45", "10:45", "Дорога в ДЕПО"], ["10:45", "11:00", "Переодевание и разминка"], ["11:00", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Школа шпагата ДЕПО"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:45", "Дорога на работу"], ["13:45", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Здоровая спина ЦУМ"], ["10:45", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Стрейчинг ЦУМ"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:35", "Дорога на работу"], ["13:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Кардио"], ["10:45", "11:00", "Пауза перед групповой"], ["11:00", "11:45", "МФР ЦУМ"], ["11:45", "12:15", "Душ и сборы"], ["12:15", "12:35", "Дорога на работу"], ["12:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "12:05", "Работа"], ["12:05", "12:45", "Дорога в ЦУМ"], ["12:45", "13:00", "Переодевание и разминка"], ["13:00", "13:45", "Кардио"], ["13:45", "14:00", "Пауза перед групповой"], ["14:00", "14:45", "МФР ЦУМ"], ["14:45", "15:10", "Душ и сборы"], ["15:10", "16:00", "Дорога домой"], ["16:05", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:30", "Кардио"], ["08:30", "09:00", "Душ и сборы"], ["09:00", "09:40", "Дорога домой"], ["09:40", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:00", "Кардио"], ["07:00", "07:30", "Душ и сборы"], ["07:30", "08:10", "Дорога домой"], ["08:10", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на понедельник и вторник"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]];
-const KEY='planner-v2',OLD='planner-v1',FK='planner-font';
+const KEY='planner-v2',OLD='planner-v1',FK='planner-font2';
+const START=new Date(2026,11,1);const isPre=d=>d<START;
 const clone=x=>JSON.parse(JSON.stringify(x));
 function load(){let s=localStorage.getItem(KEY);if(s)return JSON.parse(s);
  let o=localStorage.getItem(OLD);if(o){try{return{tpl:JSON.parse(o).map(d=>d[1]),ov:{}}}catch(e){}}
  return{tpl:clone(DEF),ov:{}}}
 let S=load();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const SCRIPTS=['Great Vibes','Allura','Parisienne','Pinyon Script','Alex Brush','Sacramento','Mrs Saint Delafield','Herr Von Muellerhoff','Italianno','Monsieur La Doulaise','Tangerine','Dancing Script'];
+const SCRIPTS=['TT Disruptors','Great Vibes','Allura','Parisienne','Pinyon Script','Alex Brush','Sacramento','Mrs Saint Delafield','Herr Von Muellerhoff','Italianno','Monsieur La Doulaise','Tangerine','Dancing Script'];
+const CALS=['Cormorant Garamond','Jost','Montserrat','Raleway','Manrope','Comfortaa','Системный'];
 const TEXTS=['Системный','Jost','Montserrat','Raleway','Nunito','Manrope','Cormorant Garamond','Comfortaa'];
-let F=JSON.parse(localStorage.getItem(FK)||'{"s":"Great Vibes","t":"Системный"}');
-function applyFont(){const r=document.documentElement.style;r.setProperty('--script','"'+F.s+'"');r.setProperty('--text',F.t=='Системный'?'-apple-system,system-ui,"Helvetica Neue"':'"'+F.t+'"');localStorage.setItem(FK,JSON.stringify(F))}
+let F=Object.assign({s:'TT Disruptors',c:'Cormorant Garamond',t:'Системный'},JSON.parse(localStorage.getItem(FK)||'{}'));
+const SYS='-apple-system,system-ui,"Helvetica Neue"';
+function applyFont(){const r=document.documentElement.style;r.setProperty('--script','"'+F.s+'"');r.setProperty('--text',F.t=='Системный'?SYS:'"'+F.t+'"');r.setProperty('--cal',F.c=='Системный'?SYS:'"'+F.c+'"');localStorage.setItem(FK,JSON.stringify(F))}
 applyFont();
 const WD=['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const WDF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -115,10 +118,12 @@ const todayD=()=>strip(new Date());
 const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const same=(a,b)=>key(a)==key(b);
-const list=d=>S.ov[key(d)]||S.tpl[wd(d)];
+const list=d=>S.ov[key(d)]||(isPre(d)?[]:S.tpl[wd(d)]);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgba=(h,a)=>'rgba('+rgb(h).join(',')+','+a+')';
 const PAL=['','#e0bccb','#dfe5ec','#f2dfe5','#c4aac6','#adb9d1','#bad3dd','#c6d8cc','#ddd0e6','#f2cfc3','#f6e7b4'];
-const AUTO=[[/Пробуждение/,'#e0bccb'],[/Сон/,'#d0d3e4'],[/Дорога/,'#dfe5ec'],[/Работа/,'#adb9d1'],[/Силовая/,'#c4aac6'],[/Кардио/,'#bad3dd'],[/Здоровая|МФР|Стрейчинг|шпагата/,'#c6d8cc'],[/растяжка/,'#ddd0e6'],[/Переодев|Душ/,'#f2dfe5'],[/Переход|Пауза/,'#f6f1f1'],[/Готовка/,'#f2cfc3'],[/Вечерняя|Дневник|забота/,'#e8c4cc']];
-const base=(n,c)=>{if(c)return c;for(const[r,x]of AUTO)if(r.test(n))return x;return null};
+const AUTO=[[/Пробуждение/,'#e0bccb'],[/Сон/,'#d0d3e4'],[/Дорога/,'#dfe5ec'],[/Работа/,'#adb9d1'],[/Силовая/,'#c4aac6'],[/Кардио/,'#bad3dd'],[/Здоровая|МФР|Стрейчинг|шпагата/,'#c6d8cc'],[/растяжка/,'#ddd0e6'],[/Переодев|Душ/,'#f2dfe5'],[/Переход|Пауза/,'#c9c3c6'],[/Готовка/,'#f2cfc3'],[/Вечерняя|Дневник|забота/,'#e8c4cc'],[/Свободное/,'#8e8e93']];
+const base=(n,c)=>{if(c)return c;for(const[r,x]of AUTO)if(r.test(n))return x;return '#e8d8e0'};
 let sel=todayD(),mcur=addM(todayD(),0),vs=null;
 const $=id=>document.getElementById(id);
 const mpg=$('mpg'),dpg=$('dpg');
@@ -159,11 +164,10 @@ function dayPanel(n){
  items.forEach(it=>{const[a,b,nm,cl]=it.e,h=(it.f-it.s)*PPM,B=base(nm,cl);
   const el=document.createElement('div');
   const mode=h>=38?'two':h>=17?'one':'tiny';
-  const free=!B&&/Свободное/.test(nm);
-  el.className='ev'+(mode=='one'?' one':mode=='tiny'?' tiny':'')+(free?' free':'');
-  el.style.cssText='top:'+(it.s*PPM+1)+'px;height:'+Math.max(h-2,4)+'px;left:'+(it.c/it.n*100)+'%;width:calc('+(100/it.n)+'% - 2px);background:'+(B||'#f9f0f3');
+  el.className='ev'+(mode=='one'?' one':mode=='tiny'?' tiny':'');
+  el.style.cssText='top:'+(it.s*PPM+1)+'px;height:'+Math.max(h-2,4)+'px;left:'+(it.c/it.n*100)+'%;width:calc('+(100/it.n)+'% - 2px);background:'+rgba(B,.2)+';box-shadow:inset 0 0 0 1px '+rgba(B,.5)+';color:'+B;
   const tm=a+' – '+b;
-  el.innerHTML=mode=='tiny'?'':mode=='two'?'<div class="n">'+esc(nm)+'</div><div class="tm">'+tm+'</div>':'<div class="n">'+esc(nm)+'</div><div class="tm">'+tm+'</div>';
+  el.innerHTML=mode=='tiny'?'':'<div class="n">'+esc(nm)+'</div><div class="tm">'+tm+'</div>';
   el.onclick=()=>edit(it.src,it.k);tl.appendChild(el)});
  if(same(d,todayD())){const nw=document.createElement('div');nw.className='now';tl.appendChild(nw)}
  p.appendChild(tl);p.onscroll=()=>{vs=p.scrollTop};return p}
@@ -187,18 +191,18 @@ modal.onclick=e=>{if(e.target===modal)close()};
 const sortL=L=>L.sort((x,y)=>m(x[0])-m(y[0]));
 function refresh(){if($('dv').classList.contains('on'))buildDay();else buildMonth()}
 function edit(d,k){
- const isNew=k<0,hasOv=!!S.ov[key(d)];
+ const isNew=k<0,hasOv=!!S.ov[key(d)]||isPre(d);
  const e=isNew?['09:00','10:00','','']:list(d)[k];let color=e[3]||'',scope=hasOv?'day':'week';
  sheet.innerHTML='<h2>'+(isNew?'Новое событие':'Изменить событие')+'</h2><label>Название</label><input type="text" id="fn" value="'+esc(e[2])+'" placeholder="Например: Прогулка">'+
  '<div class="row"><div><label>Начало</label><input type="time" id="fa" value="'+e[0]+'"></div><div><label>Конец</label><input type="time" id="fb" value="'+e[1]+'"></div></div>'+
  '<label>Цвет</label><div class="chips" id="fc"></div><label>Когда</label><div class="chips" id="fs"></div>'+
  '<div class="acts">'+(isNew?'':'<button class="btn r" id="del">Удалить</button>')+'<button class="btn g" id="cn">Отмена</button><button class="btn" id="ok">Сохранить</button></div>'+
- (hasOv?'<div class="small">Этот день изменен отдельно, поэтому правки касаются только его.</div>':'');
+ (hasOv?'<div class="small">'+(isPre(d)?'Недельное расписание начинается с 01.12.2026, поэтому событие добавится только в этот день.':'Этот день изменен отдельно, поэтому правки касаются только его.')+'</div>':'');
  const fc=sheet.querySelector('#fc'),fs=sheet.querySelector('#fs');
  const drawC=()=>{fc.innerHTML='';PAL.forEach(p=>{const s=document.createElement('div');s.className='sw'+(p==color?' on':'');s.style.background=p||'repeating-linear-gradient(45deg,#444,#444 4px,#666 4px,#666 8px)';s.onclick=()=>{color=p;drawC()};fc.appendChild(s)})};
  const drawS=()=>{fs.innerHTML='';const o=[['day','Только этот день']];if(!hasOv)o.push(['week','Каждую неделю ('+WD[wd(d)]+')']);o.forEach(([v,t])=>{const s=document.createElement('div');s.className='chip'+(scope==v?' on':'');s.textContent=t;s.onclick=()=>{scope=v;drawS()};fs.appendChild(s)})};
  drawC();drawS();
- const target=()=>{if(scope=='day'){if(!S.ov[key(d)])S.ov[key(d)]=clone(S.tpl[wd(d)]);return S.ov[key(d)]}return S.tpl[wd(d)]};
+ const target=()=>{if(scope=='day'){if(!S.ov[key(d)])S.ov[key(d)]=clone(isPre(d)?[]:S.tpl[wd(d)]);return S.ov[key(d)]}return S.tpl[wd(d)]};
  const idxIn=L=>L.findIndex(x=>x[0]==e[0]&&x[1]==e[1]&&x[2]==e[2]);
  sheet.querySelector('#cn').onclick=close;
  sheet.querySelector('#ok').onclick=()=>{
@@ -210,10 +214,11 @@ function edit(d,k){
  if(dl)dl.onclick=()=>{if(confirm('Удалить «'+e[2]+'»?')){const L=target(),i=idxIn(L);if(i>=0)L.splice(i,1);save();close();refresh()}};
  modal.classList.add('on')}
 function menu(){
- sheet.innerHTML='<h2>Меню</h2><label>Шрифт названия месяца</label><div class="chips" id="f1"></div><label>Шрифт остального текста</label><div class="chips" id="f2"></div>'+
+ sheet.innerHTML='<h2>Меню</h2><label>Шрифт названия месяца</label><div class="chips" id="f1"></div><label>Шрифт дней недели и дат</label><div class="chips" id="f3"></div><label>Шрифт в расписании</label><div class="chips" id="f2"></div>'+
  (S.ov[key(sel)]?'<div class="acts"><button class="btn g" id="rd">Сбросить выбранный день к шаблону недели</button></div>':'')+'<div class="acts"><button class="btn g" id="rs">Вернуть исходное расписание</button></div><div class="acts"><button class="btn g" id="cl">Закрыть</button></div><div class="small">Расписание хранится в памяти этого телефона.</div>';
- const draw=()=>{const a=sheet.querySelector('#f1'),b=sheet.querySelector('#f2');a.innerHTML='';b.innerHTML='';
-  SCRIPTS.forEach(f=>{const c=document.createElement('div');c.className='chip fs'+(F.s==f?' on':'');c.style.fontFamily='"'+f+'"';c.textContent='January';c.onclick=()=>{F.s=f;applyFont();draw();refresh()};a.appendChild(c)});
+ const draw=()=>{const a=sheet.querySelector('#f1'),b=sheet.querySelector('#f2'),cc=sheet.querySelector('#f3');a.innerHTML='';b.innerHTML='';cc.innerHTML='';
+  SCRIPTS.forEach(f=>{const c=document.createElement('div');c.className='chip fs'+(F.s==f?' on':'');c.style.fontFamily='"'+f+'","Great Vibes"';c.textContent='January';c.onclick=()=>{F.s=f;applyFont();draw();refresh()};a.appendChild(c)});
+  CALS.forEach(f=>{const c=document.createElement('div');c.className='chip'+(F.c==f?' on':'');if(f!='Системный')c.style.fontFamily='"'+f+'"';c.textContent=f=='Системный'?f:f.split(' ')[0]+' 12 MON';c.onclick=()=>{F.c=f;applyFont();draw()};cc.appendChild(c)});
   TEXTS.forEach(f=>{const c=document.createElement('div');c.className='chip'+(F.t==f?' on':'');if(f!='Системный')c.style.fontFamily='"'+f+'"';c.textContent=f;c.onclick=()=>{F.t=f;applyFont();draw()};b.appendChild(c)})};
  draw();
  sheet.querySelector('#cl').onclick=close;
