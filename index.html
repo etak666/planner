@@ -8,11 +8,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Parisienne&family=Pinyon+Script&family=Alex+Brush&family=Sacramento&family=Mrs+Saint+Delafield&family=Herr+Von+Muellerhoff&family=Italianno&family=Monsieur+La+Doulaise&family=Tangerine&family=Dancing+Script&family=Jost:wght@200;300;400;500;600&family=Montserrat:wght@200;300;400;500;600&family=Raleway:wght@200;300;400;500;600&family=Nunito:wght@200;300;400;600&family=Manrope:wght@200;300;400;600&family=Cormorant+Garamond:wght@300;400;500;600&family=Comfortaa:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@200;300;400;500;600&family=Montserrat:wght@200;300;400;500;600&family=Raleway:wght@200;300;400;500;600&family=Nunito:wght@200;300;400;600&family=Manrope:wght@200;300;400;600&family=Comfortaa:wght@300;400;600&display=swap" rel="stylesheet">
 <title>Планнер</title>
 <style>
-@font-face{font-family:"TT Disruptors";src:url("TTDisruptors.woff2") format("woff2"),url("TTDisruptors.otf") format("opentype"),url("TTDisruptors.ttf") format("truetype");font-display:swap}
-:root{--script:"TT Disruptors";--cal:"Cormorant Garamond";--text:-apple-system,system-ui,"Helvetica Neue"}
+:root{--script:"Pinyon Script";--cal:"Cormorant Garamond";--text:-apple-system,system-ui,"Helvetica Neue"}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#f2f2f2;font-family:var(--text),-apple-system,system-ui,sans-serif;overflow:hidden}
 .view{position:fixed;inset:0;display:none;flex-direction:column;background:#000;padding-top:env(safe-area-inset-top)}
@@ -20,31 +19,33 @@ html,body{margin:0;height:100%;background:#000;color:#f2f2f2;font-family:var(--t
 button{font-family:inherit;color:inherit}
 .pager{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pager::-webkit-scrollbar{display:none}
-.mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 0}
-.ham{width:34px;height:26px;background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 0}
+.ham{width:30px;height:22px;background:none;border:0;padding:0;display:flex;flex-direction:column;justify-content:space-between}
 .ham i{display:block;height:1px;background:#ddd}
-.tdy{background:none;border:0;font-family:var(--cal),serif;font-size:17px;letter-spacing:.14em;font-weight:500;color:#ddd;padding:6px 0}
-.mp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:22px 14px 0;overflow-y:auto}
-.mhead{position:relative;height:120px;text-align:center}
-.mname{font-family:var(--script),"Great Vibes",cursive;font-size:64px;line-height:110px;color:#fff;font-weight:400}
-.myr{position:absolute;right:8px;bottom:6px;font-family:var(--cal),serif;font-size:19px;font-weight:400;letter-spacing:.08em;color:#ddd;font-variant-numeric:lining-nums}
+.tdy{background:none;border:0;font-family:var(--cal),serif;font-size:16px;letter-spacing:.14em;font-weight:500;color:#ddd;padding:6px 0}
+.mp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:8px 18px 0;overflow-y:auto}
+.mhead{position:relative;height:82px;text-align:center}
+.mname{font-family:var(--script),cursive;font-size:46px;line-height:82px;color:#fff;font-weight:400}
+.myr{position:absolute;right:4px;bottom:8px;font-family:var(--cal),serif;font-size:15px;font-weight:500;letter-spacing:.1em;color:#ddd;font-variant-numeric:lining-nums}
 .wk,.wr{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
-.wk div{font-family:var(--cal),serif;font-size:13px;font-weight:500;letter-spacing:.16em;color:#e8e8e8;padding:10px 0 14px}
-.wr{height:52px;margin-bottom:6px}
-.c{background:none;border:0;padding:0;font-family:var(--cal),serif;font-variant-numeric:lining-nums;font-size:17px;font-weight:500;color:#eee;position:relative;display:flex;align-items:center;justify-content:center}
-.c span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wk div{font-family:var(--cal),serif;font-size:11px;font-weight:500;letter-spacing:.16em;color:#e8e8e8;padding:6px 0 8px}
+.wr{height:40px;margin-bottom:2px}
+.c{background:none;border:0;padding:0;font-family:var(--cal),serif;font-variant-numeric:lining-nums;font-size:14px;font-weight:500;color:#eee;position:relative;display:flex;align-items:center;justify-content:center}
+.c span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .c.t span{background:#4a4543}
 .c.s span{box-shadow:inset 0 0 0 1px #888}
-.c.d:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c4abc6}
-.fab{position:fixed;right:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:1px solid #eee;background:rgba(0,0,0,.5);z-index:6;font-size:0;padding:0}
+.c.d:after{content:"";position:absolute;bottom:1px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#c4abc6}
+.fab{position:fixed;right:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:1px solid #eee;background:rgba(0,0,0,.5);z-index:6;font-size:0;padding:0}
 .fab:before,.fab:after{content:"";position:absolute;left:50%;top:50%;background:#eee}
-.fab:before{width:24px;height:1.5px;margin:-.75px 0 0 -12px}.fab:after{width:1.5px;height:24px;margin:-12px 0 0 -.75px}
+.fab:before{width:22px;height:1.5px;margin:-.75px 0 0 -11px}.fab:after{width:1.5px;height:22px;margin:-11px 0 0 -.75px}
 .dtop{padding:10px 14px 8px;background:#000;border-bottom:1px solid #1c1c1c}
 .drow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.srow{display:flex;align-items:center;justify-content:space-between}
 .dt{font-family:var(--cal),serif;font-size:32px;font-weight:600;white-space:nowrap;letter-spacing:.02em}
 .dsub{position:relative;font-family:var(--cal),serif;font-variant-numeric:lining-nums;font-size:17px;font-weight:500;letter-spacing:.06em;color:#9a9a9f;margin-top:1px;display:inline-block}
 .dsub input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .pill{border:0;border-radius:20px;background:#1c1c1e;color:#c4abc6;font-family:var(--cal),serif;font-size:17px;font-weight:600;height:38px;min-width:38px;padding:0 12px}
+.pill.sm{height:30px;font-size:16px;letter-spacing:.08em}
 .bs{display:flex;gap:6px}
 .day{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:#000;padding:10px 12px 120px 0}
 .tl{position:relative;margin-left:58px}
@@ -61,6 +62,17 @@ button{font-family:inherit;color:inherit}
 .now:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:#e0847f}
 .fabd{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6}
 .fabd .pill{width:64px;height:64px;border-radius:50%;background:rgba(40,40,44,.92);font-size:36px;font-weight:300;padding:0;line-height:1}
+.wp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:#000;padding-bottom:120px}
+.wh{position:sticky;top:0;z-index:4;background:#000;display:grid;grid-template-columns:34px repeat(7,1fr);padding:6px 6px 6px 0;border-bottom:1px solid #1c1c1c}
+.wh>div{text-align:center;font-family:var(--cal),serif;font-size:11px;letter-spacing:.08em;font-weight:600;color:#cfcfd2}
+.wh b{display:flex;margin:3px auto 0;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;letter-spacing:0}
+.wh .t b{background:#4a4543}
+.wg{position:relative;display:grid;grid-template-columns:34px repeat(7,1fr);margin-right:6px;padding-top:10px}
+.wlines{position:absolute;left:0;right:0;top:10px;bottom:0;pointer-events:none}
+.wl{position:absolute;left:30px;right:0;border-top:1px solid #1f1f22}
+.wtl{position:absolute;left:0;width:28px;text-align:right;font-family:var(--cal),serif;font-weight:500;font-size:10.5px;color:#8e8e93;transform:translateY(-6px);font-variant-numeric:lining-nums}
+.wc{position:relative;border-left:1px solid #141416}
+.wev{position:absolute;border-radius:5px;overflow:hidden;padding:2px 3px;font-size:9px;line-height:1.15;font-weight:600;word-break:break-word;hyphens:auto}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end}
 #modal.on{display:flex}
 .sheet{background:#1c1c1e;color:#f2f2f2;width:100%;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto}
@@ -72,7 +84,6 @@ input[type=range]{width:100%;accent-color:#c4abc6}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:9px 13px;border-radius:16px;background:#2c2c2e;font-size:15px}
 .chip.on{background:#c4abc6;color:#241c2a}
-.chip.fs{font-size:26px;padding:6px 14px}
 .sw{width:32px;height:32px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:#fff}
 .acts{display:flex;gap:8px;margin-top:16px}
 .btn{flex:1;border:0;border-radius:12px;background:#c4abc6;color:#241c2a;font-size:16px;font-weight:600;padding:13px}
@@ -80,19 +91,24 @@ input[type=range]{width:100%;accent-color:#c4abc6}
 .small{font-size:12px;color:#8e8e93;margin-top:14px;text-align:center}
 </style></head><body>
 <div class="view on" id="mv">
- <div class="mtop"><button class="ham" id="menu" aria-label="Меню"><i></i><i></i><i></i></button><button class="tdy" id="mtoday">TODAY</button></div>
+ <div class="mtop"><button class="ham" id="menu" aria-label="Меню"><i></i><i></i><i></i></button><button class="tdy" id="mweek">WEEK</button><button class="tdy" id="mtoday">TODAY</button></div>
  <div class="pager" id="mpg"></div>
 </div>
 <div class="view" id="dv">
- <div class="dtop"><div class="drow"><div class="dt" id="dt"></div><div class="bs"><button class="pill" id="tomonth" aria-label="Месяц">&#9638;</button><button class="pill" id="dtoday">Today</button><button class="pill" id="prev">&#8249;</button><button class="pill" id="next">&#8250;</button></div></div><div class="dsub" id="dsub"></div></div>
+ <div class="dtop"><div class="drow"><div class="dt" id="dt"></div><div class="bs"><button class="pill" id="tomonth" aria-label="Месяц">&#9638;</button><button class="pill" id="dtoday">Today</button><button class="pill" id="prev">&#8249;</button><button class="pill" id="next">&#8250;</button></div></div><div class="srow"><div class="dsub" id="dsub"></div><button class="pill sm" id="toweek">WEEK</button></div></div>
  <div class="pager" id="dpg"></div>
  <div class="fabd"><button class="pill" id="dadd">+</button></div>
+</div>
+<div class="view" id="wv">
+ <div class="dtop"><div class="drow"><div class="dt">Week</div><div class="bs"><button class="pill" id="wmonth" aria-label="Месяц">&#9638;</button><button class="pill" id="wtoday">Today</button></div></div><div class="srow"><div class="dsub" id="wsub"></div></div></div>
+ <div class="pager" id="wpg"></div>
+ <div class="fabd"><button class="pill" id="wadd">+</button></div>
 </div>
 <button class="fab" id="madd" aria-label="Добавить">+</button>
 <div id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 const DEF=[[["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "15:45", "Работа"], ["15:45", "16:45", "Дорога в ДЕПО"], ["16:45", "17:00", "Переодевание и разминка"], ["17:00", "17:45", "Кардио"], ["17:45", "18:00", "Пауза перед групповой"], ["18:00", "18:45", "Здоровая спина ДЕПО"], ["18:45", "18:55", "Переодевание"], ["18:55", "20:05", "Дорога домой"], ["20:05", "20:45", "Вечерняя забота о себе (душ)"], ["20:45", "20:50", "Переход"], ["20:50", "21:20", "Дневник"], ["21:20", "21:25", "Переход"], ["21:25", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:45", "Дорога на работу"], ["08:45", "09:45", "Работа"], ["09:45", "10:45", "Дорога в ДЕПО"], ["10:45", "11:00", "Переодевание и разминка"], ["11:00", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Школа шпагата ДЕПО"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:45", "Дорога на работу"], ["13:45", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Здоровая спина ЦУМ"], ["10:45", "11:45", "Кардио"], ["11:45", "12:00", "Пауза перед групповой"], ["12:00", "12:45", "Стрейчинг ЦУМ"], ["12:45", "13:15", "Душ и сборы"], ["13:15", "13:35", "Дорога на работу"], ["13:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога на работу"], ["06:00", "09:05", "Работа"], ["09:05", "09:45", "Дорога в ЦУМ"], ["09:45", "10:00", "Переодевание и разминка"], ["10:00", "10:45", "Кардио"], ["10:45", "11:00", "Пауза перед групповой"], ["11:00", "11:45", "МФР ЦУМ"], ["11:45", "12:15", "Душ и сборы"], ["12:15", "12:35", "Дорога на работу"], ["12:35", "15:10", "Работа"], ["15:10", "16:00", "Дорога домой"], ["16:00", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ЦУМ"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: верх/спина ЦУМ"], ["07:45", "08:15", "Душ и сборы"], ["08:15", "08:35", "Дорога на работу"], ["08:35", "12:05", "Работа"], ["12:05", "12:45", "Дорога в ЦУМ"], ["12:45", "13:00", "Переодевание и разминка"], ["13:00", "13:45", "Кардио"], ["13:45", "14:00", "Пауза перед групповой"], ["14:00", "14:45", "МФР ЦУМ"], ["14:45", "15:10", "Душ и сборы"], ["15:10", "16:00", "Дорога домой"], ["16:05", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:45", "Силовая: ноги ДЕПО"], ["07:45", "08:30", "Кардио"], ["08:30", "09:00", "Душ и сборы"], ["09:00", "09:40", "Дорога домой"], ["09:40", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на следующий день"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]], [["04:40", "05:30", "Пробуждение и утренняя забота о себе"], ["05:30", "06:00", "Дорога в ДЕПО"], ["06:00", "06:15", "Переодевание и разминка"], ["06:15", "07:00", "Кардио"], ["07:00", "07:30", "Душ и сборы"], ["07:30", "08:10", "Дорога домой"], ["08:10", "10:00", "Свободное время"], ["10:00", "11:30", "Домашняя растяжка"], ["11:30", "18:25", "Свободное время"], ["18:25", "19:05", "Готовка на понедельник и вторник"], ["19:05", "19:10", "Переход"], ["19:10", "19:50", "Вечерняя забота о себе (душ)"], ["19:50", "19:55", "Переход"], ["19:55", "20:25", "Дневник"], ["20:25", "20:30", "Переход"], ["20:30", "04:40", "Сон"]]];
-const KEY='planner-v2',OLD='planner-v1',FK='planner-font2';
+const KEY='planner-v2',OLD='planner-v1',FK='planner-font3';
 const START=new Date(2026,11,1);const isPre=d=>d<START;
 const clone=x=>JSON.parse(JSON.stringify(x));
 function load(){let s=localStorage.getItem(KEY);if(s)return JSON.parse(s);
@@ -100,12 +116,10 @@ function load(){let s=localStorage.getItem(KEY);if(s)return JSON.parse(s);
  return{tpl:clone(DEF),ov:{}}}
 let S=load();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const SCRIPTS=['TT Disruptors','Great Vibes','Allura','Parisienne','Pinyon Script','Alex Brush','Sacramento','Mrs Saint Delafield','Herr Von Muellerhoff','Italianno','Monsieur La Doulaise','Tangerine','Dancing Script'];
-const CALS=['Cormorant Garamond','Jost','Montserrat','Raleway','Manrope','Comfortaa','Системный'];
 const TEXTS=['Системный','Jost','Montserrat','Raleway','Nunito','Manrope','Cormorant Garamond','Comfortaa'];
-let F=Object.assign({s:'TT Disruptors',c:'Cormorant Garamond',t:'Системный',a:55},JSON.parse(localStorage.getItem(FK)||'{}'));
+let F=Object.assign({t:'Системный',a:55},JSON.parse(localStorage.getItem(FK)||localStorage.getItem('planner-font2')||'{}'));
 const SYS='-apple-system,system-ui,"Helvetica Neue"';
-function applyFont(){const r=document.documentElement.style;r.setProperty('--script','"'+F.s+'"');r.setProperty('--text',F.t=='Системный'?SYS:'"'+F.t+'"');r.setProperty('--cal',F.c=='Системный'?SYS:'"'+F.c+'"');localStorage.setItem(FK,JSON.stringify(F))}
+function applyFont(){document.documentElement.style.setProperty('--text',F.t=='Системный'?SYS:'"'+F.t+'"');localStorage.setItem(FK,JSON.stringify({t:F.t,a:F.a}))}
 applyFont();
 const WD=['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const WDF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -116,6 +130,7 @@ const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,1);
 const wd=d=>(d.getDay()+6)%7;
 const strip=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const todayD=()=>strip(new Date());
+const monOf=d=>addD(d,-wd(d));
 const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const same=(a,b)=>key(a)==key(b);
@@ -129,9 +144,11 @@ function sat(h,k){let[r,g,b]=rgb(h).map(v=>v/255);const mx=Math.max(r,g,b),mn=Ma
 const PAL=['','#dfbac9','#dfe4ea','#f0e0e6','#c4abc6','#aebbd0','#bcd4de','#c7d7cc','#ddd0e4','#f0cec2','#e5c9cd','#d1d3e3'];
 const AUTO=[[/Пробуждение/,'#dfbac9'],[/Сон/,'#d1d3e3'],[/Дорога/,'#dfe4ea'],[/Работа/,'#aebbd0'],[/Силовая/,'#c4abc6'],[/Кардио/,'#bcd4de'],[/Здоровая|МФР|Стрейчинг|шпагата/,'#c7d7cc'],[/растяжка/,'#ddd0e4'],[/Переодев|Душ/,'#f0e0e6'],[/Переход|Пауза/,'#f8f5f7'],[/Готовка/,'#f0cec2'],[/Дневник/,'#e5c9cd'],[/Вечерняя|забота/,'#dfbac9'],[/Свободное/,'#f7eff2']];
 const base=(n,c)=>{if(c)return c;for(const[r,x]of AUTO)if(r.test(n))return x;return '#e7d7e2'};
-let sel=todayD(),mcur=addM(todayD(),0),vs=null;
+let sel=todayD(),mcur=addM(todayD(),0),wcur=monOf(todayD()),vs=null,vw=0;
 const $=id=>document.getElementById(id);
-const mpg=$('mpg'),dpg=$('dpg');
+const mpg=$('mpg'),dpg=$('dpg'),wpg=$('wpg');
+function show(v){['mv','dv','wv'].forEach(x=>$(x).classList.toggle('on',x==v));$('madd').style.display=v=='mv'?'':'none'}
+function curView(){return $('dv').classList.contains('on')?'dv':$('wv').classList.contains('on')?'wv':'mv'}
 function pagerInit(host,build,shift){
  host.style.scrollSnapType='none';host.innerHTML='';
  [-1,0,1].forEach(n=>host.appendChild(build(n)));
@@ -158,6 +175,9 @@ function itemsFor(d){
  list(d).forEach((e,k)=>{const s=m(e[0]),f=m(e[1]);out.push({e,k,src:d,s,f:f<=s?1440:f})});
  list(pd).forEach((e,k)=>{const s=m(e[0]),f=m(e[1]);if(f<=s&&f>0)out.push({e,k,src:pd,s:0,f})});
  return out.sort((a,b)=>a.s-b.s||a.f-b.f)}
+function layout(items){
+ let cols=[],grp=[];const flush=()=>{const k=Math.max(1,...grp.map(x=>x.c+1));grp.forEach(x=>x.n=k);grp=[];cols=[]};
+ items.forEach(it=>{if(grp.length&&it.s>=Math.max(...grp.map(x=>x.f)))flush();let c=0;while(cols[c]!==undefined&&cols[c]>it.s)c++;cols[c]=it.f;it.c=c;grp.push(it)});flush()}
 const PPH=92,PPM=PPH/60;
 function evStyle(B){
  if(B=='#f7eff2'||B=='#f8f5f7'){return 'background:rgba(247,239,242,.09);box-shadow:inset 0 0 0 1px rgba(247,239,242,.28);color:#d8cfd3'}
@@ -167,9 +187,7 @@ function dayPanel(n){
  const d=addD(sel,n),p=document.createElement('div');p.className='day';
  const tl=document.createElement('div');tl.className='tl';tl.style.height=(24*PPH)+'px';
  for(let h=0;h<24;h++){const y=h*PPH;tl.insertAdjacentHTML('beforeend','<div class="ln" style="top:'+y+'px"></div><div class="hr" style="top:'+y+'px">'+String(h).padStart(2,'0')+':00</div>')}
- const items=itemsFor(d);
- let cols=[],grp=[];const flush=()=>{const k=Math.max(1,...grp.map(x=>x.c+1));grp.forEach(x=>x.n=k);grp=[];cols=[]};
- items.forEach(it=>{if(grp.length&&it.s>=Math.max(...grp.map(x=>x.f)))flush();let c=0;while(cols[c]!==undefined&&cols[c]>it.s)c++;cols[c]=it.f;it.c=c;grp.push(it)});flush();
+ const items=itemsFor(d);layout(items);
  items.forEach(it=>{const[a,b,nm,cl]=it.e,h=(it.f-it.s)*PPM,B=base(nm,cl);
   const el=document.createElement('div');
   const mode=h>=38?'two':h>=17?'one':'tiny';
@@ -191,14 +209,42 @@ function buildDay(){
  pagerInit(dpg,dayPanel,dm=>{sel=addD(sel,dm);buildDay()});
  [...dpg.children].forEach(p=>p.scrollTop=vs);
  requestAnimationFrame(()=>[...dpg.children].forEach(p=>p.scrollTop=vs));tick()}
-function showDay(){$('mv').classList.remove('on');$('madd').style.display='none';$('dv').classList.add('on');buildDay()}
+function showDay(){show('dv');buildDay()}
+function showMonth(){mcur=addM(sel,0);show('mv');buildMonth()}
+function showWeek(){wcur=monOf(sel);show('wv');buildWeek()}
+const PPW=52;
+function wrange(){let s=240,e=1320;const f=L=>L.forEach(([a,b])=>{const x=m(a),y=m(b);if(y>x){if(x<s)s=Math.floor(x/60)*60;if(y>e)e=Math.ceil(y/60)*60}});S.tpl.forEach(f);Object.values(S.ov).forEach(f);return[s,e]}
+function weekPanel(n){
+ const w0=addD(wcur,7*n),t=todayD(),[RS,RE]=wrange(),p=document.createElement('div');p.className='wp';
+ const wh=document.createElement('div');wh.className='wh';wh.innerHTML='<div></div>';
+ for(let i=0;i<7;i++){const d=addD(w0,i),c=document.createElement('div');c.className=same(d,t)?'t':'';c.innerHTML=WD[i]+'<b>'+d.getDate()+'</b>';c.onclick=()=>{sel=d;showDay()};wh.appendChild(c)}
+ p.appendChild(wh);
+ const g=document.createElement('div');g.className='wg';const H=(RE-RS)*PPW/60;g.style.height=(H+10)+'px';
+ let lines='<div class="wlines">';for(let h=Math.ceil(RS/60);h<=RE/60;h++){const y=(h*60-RS)*PPW/60;lines+='<div class="wl" style="top:'+y+'px"></div><div class="wtl" style="top:'+y+'px">'+String(h).padStart(2,'0')+'</div>'}
+ g.insertAdjacentHTML('beforeend',lines+'</div>');
+ g.insertAdjacentHTML('beforeend','<div></div>');
+ for(let i=0;i<7;i++){const d=addD(w0,i),col=document.createElement('div');col.className='wc';
+  const items=itemsFor(d).map(it=>({...it,s:Math.max(it.s,RS),f:Math.min(it.f,RE)})).filter(it=>it.f>it.s);layout(items);
+  items.forEach(it=>{const[a,b,nm,cl]=it.e,h=(it.f-it.s)*PPW/60,B=base(nm,cl);
+   const el=document.createElement('div');el.className='wev';
+   el.style.cssText='top:'+((it.s-RS)*PPW/60+.5)+'px;height:'+Math.max(h-1,2)+'px;left:calc('+(it.c/it.n*100)+'% + 1px);width:calc('+(100/it.n)+'% - 2px);'+evStyle(B);
+   if(h>=20)el.textContent=nm;
+   el.onclick=()=>edit(it.src,it.k);col.appendChild(el)});
+  g.appendChild(col)}
+ p.appendChild(g);p.onscroll=()=>{vw=p.scrollTop};return p}
+function buildWeek(){
+ const a=wcur,b=addD(wcur,6);
+ $('wsub').textContent=MONN[a.getMonth()]+' '+a.getDate()+' – '+(a.getMonth()!=b.getMonth()?MONN[b.getMonth()]+' ':'')+b.getDate()+', '+b.getFullYear();
+ pagerInit(wpg,weekPanel,dm=>{wcur=addD(wcur,7*dm);buildWeek()});
+ [...wpg.children].forEach(p=>p.scrollTop=vw);
+ requestAnimationFrame(()=>[...wpg.children].forEach(p=>p.scrollTop=vw))}
 function tick(){document.querySelectorAll('.now').forEach(n=>{const d=new Date();n.style.top=((d.getHours()*60+d.getMinutes())*PPM)+'px'})}
 setInterval(tick,60000);
 const modal=$('modal'),sheet=$('sheet');
 const close=()=>modal.classList.remove('on');
 modal.onclick=e=>{if(e.target===modal)close()};
 const sortL=L=>L.sort((x,y)=>m(x[0])-m(y[0]));
-function refresh(){if($('dv').classList.contains('on'))buildDay();else buildMonth()}
+function refresh(){const v=curView();if(v=='dv')buildDay();else if(v=='wv')buildWeek();else buildMonth()}
 function edit(d,k){
  const isNew=k<0,hasOv=!!S.ov[key(d)]||isPre(d);
  const e=isNew?['09:00','10:00','','']:list(d)[k];let color=e[3]||'',scope=hasOv?'day':'week';
@@ -223,13 +269,11 @@ function edit(d,k){
  if(dl)dl.onclick=()=>{if(confirm('Удалить «'+e[2]+'»?')){const L=target(),i=idxIn(L);if(i>=0)L.splice(i,1);save();close();refresh()}};
  modal.classList.add('on')}
 function menu(){
- sheet.innerHTML='<h2>Меню</h2><label>Прозрачность блоков в расписании: <span id="av"></span>%</label><input type="range" id="ar" min="15" max="90" step="5"><label>Шрифт названия месяца</label><div class="chips" id="f1"></div><label>Шрифт дней недели и дат</label><div class="chips" id="f3"></div><label>Шрифт в расписании</label><div class="chips" id="f2"></div>'+
+ sheet.innerHTML='<h2>Меню</h2><label>Прозрачность блоков в расписании: <span id="av"></span>%</label><input type="range" id="ar" min="15" max="90" step="5"><label>Шрифт в расписании</label><div class="chips" id="f2"></div>'+
  (S.ov[key(sel)]?'<div class="acts"><button class="btn g" id="rd">Сбросить выбранный день к шаблону недели</button></div>':'')+'<div class="acts"><button class="btn g" id="rs">Вернуть исходное расписание</button></div><div class="acts"><button class="btn g" id="cl">Закрыть</button></div><div class="small">Расписание хранится в памяти этого телефона. Чем больше число, тем ярче блоки.</div>';
  const ar=sheet.querySelector('#ar'),av=sheet.querySelector('#av');ar.value=F.a;av.textContent=F.a;
- ar.oninput=()=>{F.a=+ar.value;av.textContent=F.a;applyFont();if($('dv').classList.contains('on'))refresh()};
- const draw=()=>{const a=sheet.querySelector('#f1'),b=sheet.querySelector('#f2'),cc=sheet.querySelector('#f3');a.innerHTML='';b.innerHTML='';cc.innerHTML='';
-  SCRIPTS.forEach(f=>{const c=document.createElement('div');c.className='chip fs'+(F.s==f?' on':'');c.style.fontFamily='"'+f+'","Great Vibes"';c.textContent='January';c.onclick=()=>{F.s=f;applyFont();draw();refresh()};a.appendChild(c)});
-  CALS.forEach(f=>{const c=document.createElement('div');c.className='chip'+(F.c==f?' on':'');if(f!='Системный')c.style.fontFamily='"'+f+'"';c.textContent=f=='Системный'?f:f.split(' ')[0]+' 12 MON';c.onclick=()=>{F.c=f;applyFont();draw()};cc.appendChild(c)});
+ ar.oninput=()=>{F.a=+ar.value;av.textContent=F.a;applyFont();if(curView()!='mv')refresh()};
+ const draw=()=>{const b=sheet.querySelector('#f2');b.innerHTML='';
   TEXTS.forEach(f=>{const c=document.createElement('div');c.className='chip'+(F.t==f?' on':'');if(f!='Системный')c.style.fontFamily='"'+f+'"';c.textContent=f;c.onclick=()=>{F.t=f;applyFont();draw()};b.appendChild(c)})};
  draw();
  sheet.querySelector('#cl').onclick=close;
@@ -239,10 +283,15 @@ function menu(){
 $('menu').onclick=menu;
 $('madd').onclick=()=>edit(sel,-1);
 $('dadd').onclick=()=>edit(sel,-1);
+$('wadd').onclick=()=>edit(sel>=wcur&&sel<addD(wcur,7)?sel:wcur,-1);
 $('mtoday').onclick=()=>{sel=todayD();mcur=addM(sel,0);buildMonth()};
+$('mweek').onclick=showWeek;
+$('toweek').onclick=showWeek;
 $('dtoday').onclick=()=>{sel=todayD();vs=null;buildDay()};
+$('wtoday').onclick=()=>{sel=todayD();wcur=monOf(sel);buildWeek()};
 $('prev').onclick=()=>{sel=addD(sel,-1);buildDay()};
 $('next').onclick=()=>{sel=addD(sel,1);buildDay()};
-$('tomonth').onclick=()=>{mcur=addM(sel,0);$('dv').classList.remove('on');$('mv').classList.add('on');$('madd').style.display='';buildMonth()};
+$('tomonth').onclick=showMonth;
+$('wmonth').onclick=()=>{sel=sel>=wcur&&sel<addD(wcur,7)?sel:wcur;showMonth()};
 buildMonth();
 </script></body></html>
